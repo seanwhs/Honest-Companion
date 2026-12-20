@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+
+# Node / website
+node_modules/
+website/dist/
+
+# Environment & results
+.env
+kaya/.env
+kaya/results/
+
+# OS
+.DS_Store
+Thumbs.db

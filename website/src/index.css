@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+  }
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
+
+@layer components {
+  .prose-honest h1 {
+    @apply mt-8 mb-3 text-2xl font-bold text-foreground;
+  }
+  .prose-honest h2 {
+    @apply mt-8 mb-3 text-xl font-bold text-primary border-b border-border pb-1;
+  }
+  .prose-honest h3 {
+    @apply mt-6 mb-2 text-lg font-semibold text-primary;
+  }
+  .prose-honest p {
+    @apply my-3 leading-relaxed;
+  }
+  .prose-honest ul {
+    @apply my-3 list-disc pl-6 space-y-1;
+  }
+  .prose-honest ol {
+    @apply my-3 list-decimal pl-6 space-y-1;
+  }
+  .prose-honest a {
+    @apply text-accent underline underline-offset-2 break-all;
+  }
+  .prose-honest blockquote {
+    @apply my-4 border-l-4 border-primary/60 bg-secondary/60 px-4 py-2 rounded-r-md;
+  }
+  .prose-honest table {
+    @apply my-4 w-full border-collapse text-sm;
+  }
+  .prose-honest th {
+    @apply border border-border bg-primary text-primary-foreground px-2 py-1.5 text-left font-semibold;
+  }
+  .prose-honest td {
+    @apply border border-border px-2 py-1.5 align-top;
+  }
+  .prose-honest img {
+    @apply max-w-full h-auto rounded-md my-3;
+  }
+  .prose-honest code {
+    @apply font-code text-[0.85em] bg-muted px-1 py-0.5 rounded;
+  }
+  .prose-honest pre {
+    @apply my-4 overflow-x-auto rounded-md bg-[#0d1b20] p-4 text-[13px] leading-relaxed;
+  }
+  .prose-honest pre code {
+    @apply bg-transparent p-0 text-slate-200;
+  }
+  .prose-honest hr {
+    @apply my-6 border-border;
+  }
+}

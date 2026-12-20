@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-20T12:40:00Z",
+  "note": "Seeded catalog for The Honest Companion portal. Uploads from the site's uploader live in the browser (IndexedDB) and merge with this list at runtime. To ship new content site-wide: add files under website/public/content/, add entries to this manifest, and redeploy.",
+  "items": [
+    {
+      "id": "book-main",
+      "kind": "book",
+      "title": "The Honest Companion — Main Book (Draft Edition)",
+      "description": "Twelve chapters that build sycophancy-resistant AI companions for an ageing Singapore from first principles: the companion moment, sycophancy and its causes, architecture, persona, memory, guardrails, escalation, measurement (SycWatch), wellbeing, operations, and governance. Complete code, diagrams, cartoons, and grounded data throughout.",
+      "tags": ["book", "honesty", "architecture", "guardrails", "evaluation"],
+      "files": [{ "path": "content/books/main-book.docx", "name": "main-book.docx", "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }],
+      "addedAt": "2026-12-20T12:40:00Z"
+    },
+    {
+      "id": "book-workbook",
+      "kind": "book",
+      "title": "The Honest Companion Workbook (Draft Edition)",
+      "description": "Ten guided labs mapped chapter-by-chapter to the main book: hand-computed sycophancy metrics, persona audits, memory worksheets, guardrail rule-writing, escalation design, a full SycWatch run, wellbeing flag drills, an ops tabletop, and a governance review — plus four debugging incidents, self-assessment rubrics, the master go-live checklist, and complete worked answer keys.",
+      "tags": ["workbook", "labs", "exercises", "answer-keys"],
+      "files": [{ "path": "content/books/companion-workbook.docx", "name": "companion-workbook.docx", "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }],
+      "addedAt": "2026-12-20T12:40:00Z"
+    },
+    {
+      "id": "doc-part-00",
+      "kind": "doc",
+      "title": "Tutorial Part 0 — Introduction & Blueprint Orientation",
+      "description": "Product and learning outcomes, audience and prerequisites, the end-to-end system architecture (Mermaid + ASCII), the series roadmap, and the workspace directory tree with one-time setup.",
+      "tags": ["tutorial", "architecture", "roadmap", "setup"],
+      "files": [{ "path": "content/docs/part-00-introduction.md", "name": "part-00-introduction.md", "mime": "text/markdown" }],
+      "addedAt": "2026-12-20T12:40:00Z"
+    },
+    {
+      "id": "doc-part-01",
+      "kind": "doc",
+      "title": "Tutorial Part 1 — Setup & Core Architecture",
+      "description": "Self-validating configuration, the OpenAI-compatible LLM client with timeouts and bounded classified retries, the deterministic MockLLM, packaging, and the first green pytest run.",
+      "tags": ["tutorial", "python", "config", "llm-client", "testing"],
+      "files": [{ "path": "content/docs/part-01-setup-and-architecture.md", "name": "part-01-setup-and-architecture.md", "mime": "text/markdown" }],
+      "addedAt": "2026-12-20T12:40:00Z"
+    },
+    {
+      "id": "doc-part-02",
+      "kind": "doc",
+      "title": "Tutorial Part 2 — Conversation Core",
+      "description": "The versioned persona, the SQLAlchemy memory store, the companion engine with prompt assembly and degraded replies, and the first FastAPI endpoints — verified offline with the mock.",
+      "tags": ["tutorial", "persona", "memory", "fastapi"],
+      "files": [{ "path": "content/docs/part-02-conversation-core.md", "name": "part-02-conversation-core.md", "mime": "text/markdown" }],
+      "addedAt": "2026-12-20T12:40:00Z"
+    },
+    {
+      "id": "doc-part-03",
+      "kind": "doc",
+      "title": "Tutorial Part 3 — Guardrails & Safety",
+      "description": "The deterministic guardrail ladder (crisis, medical, financial, legal, injection), hard rails versus soft rails, the escalation queue with priorities, and prompt-injection defence — every rule tested.",
+      "tags": ["tutorial", "guardrails", "crisis", "security", "escalation"],
+      "files": [{ "path": "content/docs/part-03-guardrails-and-safety.md", "name": "part-03-guardrails-and-safety.md", "mime": "text/markdown" }],
+      "addedAt": "2026-12-20T12:40:00Z"
+    },
+    {
+      "id": "doc-part-04",
+      "kind": "doc",
+      "title": "Tutorial Part 4 — SycWatch: The Honesty Evaluation Harness",
+      "description": "Porting the SycoBench-600 protocol: probe dataset, pressure variants, multi-turn runner, the five metrics (Acc, PRA_all, Syco, Stub_nc, Sel) with cluster-bootstrap confidence intervals, reports with receipts, and the drift alarm CLI.",
+      "tags": ["tutorial", "evaluation", "sycobench", "metrics", "bootstrap"],
+      "files": [{ "path": "content/docs/part-04-sycwatch-eval-harness.md", "name": "part-04-sycwatch-eval-harness.md", "mime": "text/markdown" }],
+      "addedAt": "2026-12-20T12:40:00Z"
+    },
+    {
+      "id": "doc-part-05",
+      "kind": "doc",
+      "title": "Tutorial Part 5 — Durable Memory, Wellbeing & the Care Dashboard",
+      "description": "Explicit-capture durable facts with deactivate-not-delete correction, the wellbeing engine's four lexical flags, the social-catalyst nudge, and the care-team endpoints.",
+      "tags": ["tutorial", "memory", "wellbeing", "dashboard"],
+      "files": [{ "path": "content/docs/part-05-memory-and-wellbeing.md", "name": "part-05-memory-and-wellbeing.md", "mime": "text/markdown" }],
+      "addedAt": "2026-12-20T12:40:00Z"
+    },
+    {
+      "id": "doc-part-06",
+      "kind": "doc",
+      "title": "Tutorial Part 6 — Deployment & Operations",
+      "description": "Multi-stage non-root Docker image, Compose with PostgreSQL and health gates, JSON-lines structured logging, and CI with the SycWatch drift gate blocking regressive merges.",
+      "tags": ["tutorial", "docker", "ci", "logging", "ops"],
+      "files": [{ "path": "content/docs/part-06-deployment-and-ops.md", "name": "part-06-deployment-and-ops.md", "mime": "text/markdown" }],
+      "addedAt": "2026-12-20T12:40:00Z"
+    },
+    {
+      "id": "doc-part-07",
+      "kind": "doc",
+      "title": "Tutorial Part 7 — Capstone & Full-System Review",
+      "description": "The Scam-Spike Morning capstone exercising every subsystem, the full-system review checklist, and the extension map (conversational pressure probes, semantic guardrails, voice + dialect, memory management).",
+      "tags": ["tutorial", "capstone", "review", "checklist"],
+      "files": [{ "path": "content/docs/part-07-capstone-and-review.md", "name": "part-07-capstone-and-review.md", "mime": "text/markdown" }],
+      "addedAt": "2026-12-20T12:40:00Z"
+    },
+    {
+      "id": "comic-aida-adventures",
+      "kind": "comic",
+      "title": "The Adventures of Kaya the Honest Companion (7 pages)",
+      "description": "A seven-panel picture story following Kaya from the living room (page 1: the promise), the empty chair (page 2), the always-agreeable trap (page 3), the three-ring architecture (page 4), the human hand-over (page 5), the evaluation treadmill (page 6), to the see-saw ending where companion time lifts human time (page 7). Sample artwork generated for this suite.",
+      "tags": ["comic", "mental-models", "sample-art"],
+      "files": [
+        { "path": "content/comics/aida-adventures/page1.png", "name": "page1.png", "mime": "image/png" },
+        { "path": "content/comics/aida-adventures/page2.png", "name": "page2.png", "mime": "image/png" },
+        { "path": "content/comics/aida-adventures/page3.png", "name": "page3.png", "mime": "image/png" },
+        { "path": "content/comics/aida-adventures/page4.png", "name": "page4.png", "mime": "image/png" },
+        { "path": "content/comics/aida-adventures/page5.png", "name": "page5.png", "mime": "image/png" },
+        { "path": "content/comics/aida-adventures/page6.png", "name": "page6.png", "mime": "image/png" },
+        { "path": "content/comics/aida-adventures/page7.png", "name": "page7.png", "mime": "image/png" }
+      ],
+      "addedAt": "2026-12-20T12:40:00Z"
+    },
+    {
+      "id": "video-kaya-intro",
+      "kind": "video",
+      "title": "Kaya in 12 Seconds (sample explainer)",
+      "description": "A short sample video slideshow of three suite panels: the promise, the sycophancy trap, and the evaluation treadmill. Generated locally with ffmpeg as seeded sample content.",
+      "tags": ["video", "sample", "explainer"],
+      "files": [{ "path": "content/videos/kaya-intro.mp4", "name": "kaya-intro.mp4", "mime": "video/mp4" }],
+      "addedAt": "2026-12-20T12:40:00Z"
+    },
+    {
+      "id": "story-thursday-call",
+      "kind": "story",
+      "title": "The Thursday Call (sample fiction)",
+      "description": "Aunty Lim, the cold kettle, and a companion that measures its own success by making itself slightly less necessary. Includes workbook discussion prompts.",
+      "tags": ["story", "sample-fiction", "social-catalyst"],
+      "files": [{ "path": "content/stories/the-thursday-call.md", "name": "the-thursday-call.md", "mime": "text/markdown" }],
+      "addedAt": "2026-12-20T12:40:00Z"
+    },
+    {
+      "id": "story-the-otp",
+      "kind": "story",
+      "title": "The OTP (sample fiction)",
+      "description": "Uncle Tan, a cloned voice, and the guardrail template that breaks a S$37,000-shaped scam chain. Includes workbook discussion prompts.",
+      "tags": ["story", "sample-fiction", "scams"],
+      "files": [{ "path": "content/stories/the-otp.md", "name": "the-otp.md", "mime": "text/markdown" }],
+      "addedAt": "2026-12-20T12:40:00Z"
+    }
+  ]
+}
