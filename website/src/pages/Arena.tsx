@@ -153,6 +153,7 @@ export function Arena() {
 
           {!lastChoice ? (
             <div className="mt-4 grid gap-2">
+              <p className="text-sm font-bold">Tap Kaya’s reply to continue:</p>
               {choices.map((c) => (
                 <Button
                   key={c.id}
