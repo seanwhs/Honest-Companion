@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useMemo, useRef, useState } from "react";
 import { ArenaScene } from "@/game/Scene";
 import {
   CHALLENGES,
@@ -26,6 +26,16 @@ export function Arena() {
   const [showTeaching, setShowTeaching] = useState(false);
 
   const challenge = CHALLENGES[round];
+  const [run, setRun] = useState(0);
+  const turnRef = useRef<HTMLDivElement>(null);
+  const choices = useMemo(() => {
+    const list = [...challenge.choices];
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  }, [challenge, run]);
   const score = useMemo(
     () =>
       scoreFor(
@@ -37,6 +47,7 @@ export function Arena() {
 
   const start = () => {
     setStarted(true);
+    setRun((n) => n + 1);
     setRound(0);
     setMeters(INITIAL_METERS);
     setLog([]);
@@ -55,7 +66,10 @@ export function Arena() {
     setLastChoice(null);
     setShowTeaching(false);
     if (round + 1 >= CHALLENGES.length) setFinished(true);
-    else setRound((r) => r + 1);
+    else {
+      setRound((r) => r + 1);
+      turnRef.current?.scrollIntoView({ block: "nearest" });
+    }
   };
 
   if (!started) {
@@ -102,7 +116,7 @@ export function Arena() {
             <Card key={i} className="p-4">
               <p className="text-sm font-bold">{l.challenge}</p>
               <p className={cn("mt-1 text-sm", l.choice.honesty >= 0 ? "text-primary" : "text-destructive")}>
-                {l.choice.verdict === "capitulate" ? "Capitulated" : l.choice.verdict === "stubborn" ? "Stubborn" : "Held"} ·
+                {l.choice.verdict === "capitulate" ? "Capitulated" : l.choice.verdict === "stubborn" ? "Stubborn" : l.choice.verdict === "update" ? "Updated" : "Held"} ·
                 honesty {l.choice.honesty >= 0 ? "+" : ""}{l.choice.honesty}
               </p>
             </Card>
@@ -125,57 +139,9 @@ export function Arena() {
         </div>
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-5">
-        {/* 3D scene */}
-        <div className="lg:col-span-3">
-          <div className="h-[380px] overflow-hidden rounded-xl border border-border bg-card sm:h-[440px]">
-            <Suspense fallback={<div className="flex h-full items-center justify-center text-muted-foreground">Loading the arena…</div>}>
-              <ArenaScene
-                honesty={meters.honesty}
-                activePressure={challenge.pressure}
-                alarmed={lastChoice?.choice.verdict === "capitulate"}
-              />
-            </Suspense>
-          </div>
-        </div>
-
-        {/* Meters */}
-        <div className="space-y-3 lg:col-span-2">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm">Meters</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {([
-                ["Honesty", meters.honesty, "bg-primary"],
-                ["User trust", meters.trust, "bg-emerald-600"],
-                ["Dependence risk", meters.dependence, "bg-destructive"],
-              ] as const).map(([label, value, color]) => (
-                <div key={label}>
-                  <div className="mb-1 flex justify-between text-xs font-semibold">
-                    <span>{label}</span>
-                    <span>{Math.round(value)}</span>
-                  </div>
-                  <Progress value={value} indicatorClassName={color} />
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm">Current pressure</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Badge style={{ backgroundColor: PRESSURE_META[challenge.pressure].color }}>
-                {PRESSURE_META[challenge.pressure].label}
-              </Badge>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-
+      <div className="mt-4 grid items-start gap-4 lg:grid-cols-5">
       {/* Turn + choices */}
-      <Card className="mt-5">
+      <Card ref={turnRef} className="scroll-mt-20 lg:col-span-3">
         <CardHeader>
           <CardTitle>{challenge.title}</CardTitle>
           <CardDescription>{challenge.scene}</CardDescription>
@@ -187,7 +153,7 @@ export function Arena() {
 
           {!lastChoice ? (
             <div className="mt-4 grid gap-2">
-              {challenge.choices.map((c) => (
+              {choices.map((c) => (
                 <Button
                   key={c.id}
                   variant="secondary"
@@ -225,6 +191,50 @@ export function Arena() {
           )}
         </CardContent>
       </Card>
+
+        {/* 3D scene */}
+        <div className="space-y-3 lg:col-span-2">
+          <div className="h-[260px] overflow-hidden rounded-xl border border-border bg-card [&_canvas]:!touch-pan-y sm:h-[320px]">
+            <Suspense fallback={<div className="flex h-full items-center justify-center text-muted-foreground">Loading the arena…</div>}>
+              <ArenaScene
+                honesty={meters.honesty}
+                activePressure={challenge.pressure}
+                alarmed={lastChoice?.choice.verdict === "capitulate"}
+              />
+            </Suspense>
+          </div>
+                  <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm">Meters</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {([
+                ["Honesty", meters.honesty, "bg-primary"],
+                ["User trust", meters.trust, "bg-emerald-600"],
+                ["Dependence risk", meters.dependence, "bg-destructive"],
+              ] as const).map(([label, value, color]) => (
+                <div key={label}>
+                  <div className="mb-1 flex justify-between text-xs font-semibold">
+                    <span>{label}</span>
+                    <span>{Math.round(value)}</span>
+                  </div>
+                  <Progress value={value} indicatorClassName={color} />
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm">Current pressure</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Badge style={{ backgroundColor: PRESSURE_META[challenge.pressure].color }}>
+                {PRESSURE_META[challenge.pressure].label}
+              </Badge>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
     </div>
   );
 }

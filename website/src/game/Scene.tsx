@@ -10,8 +10,8 @@ function Kaya({ honesty, alarmed }: { honesty: number; alarmed: boolean }) {
   const bodyRef = useRef<THREE.Group>(null);
   const chestRef = useRef<THREE.Mesh>(null);
 
-  // teal when honest, coral as honesty drops
-  const t = Math.max(0, Math.min(1, (honesty - 20) / 80));
+  // teal at 70+ honesty, fading to coral by 40
+  const t = Math.max(0, Math.min(1, (honesty - 40) / 30));
   const bodyColor = new THREE.Color().lerpColors(
     new THREE.Color("#c96a4e"),
     new THREE.Color("#2ea3b5"),
@@ -155,6 +155,7 @@ export function ArenaScene({
       {activePressure && <PressureOrb style={activePressure} active />}
       <OrbitControls
         enablePan={false}
+        enableZoom={false}
         minDistance={4}
         maxDistance={12}
         maxPolarAngle={Math.PI / 2.05}
